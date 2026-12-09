@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Arrays;
 import java.util.Scanner;
 import java.util.HashMap;
@@ -8,8 +9,12 @@ import java.awt.event.*;
 import javax.swing.*;
 import java.io.File;
 import java.util.Arrays;
+
+public class Posts
 {
-    private HashMap<String, HashMap<ArrayList<String>, ArrayList<Integer>>> allPosts;
+    public HashMap<String, HashMap<ArrayList<String>, ArrayList<Integer>>> allPosts;
+    private ArrayList<String> a; 
+    private ArrayList<Integer> b; 
     static JFrame frame;
     static JPanel panel;
     static JPanel panel2;
@@ -19,12 +24,14 @@ import java.util.Arrays;
      * category and subcategory all the posts I made are gonna be sent in through populating 
      * a file, and then they'll all be graphed and visible ofc 
      */
-  
     public static void main(String args[]) throws Exception
     {
+        Posts p = new Posts();
+        
         frame = new JFrame("Post Data");
         frame.setSize(800, 600);
         frame.setLayout(null);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         
         panel = new JPanel();
         panel.setLayout(null);
@@ -54,20 +61,21 @@ import java.util.Arrays;
             panel2.setBackground(new Color(255, 255, 255)); 
         });
     
-        frame.add(panel);
         frame.add(panel2);
+        frame.add(panel);
         frame.setVisible(true);
     }
     
     public Posts() throws FileNotFoundException
     {
         this.allPosts = new HashMap<>();
+        populate();
     }
 
     public void addPost(String category, String subcategory, String type, Integer likes, Integer reblogs, Integer comments, String postName)
     {
-        ArrayList<String> a = new ArrayList<String>(Arrays.asList(category, subcategory, type));
-        ArrayList<Integer> b = new ArrayList<Integer>(Arrays.asList(likes, reblogs, comments));
+        a = new ArrayList<String>(Arrays.asList(category, subcategory, type));
+        b = new ArrayList<Integer>(Arrays.asList(likes, reblogs, comments));
         HashMap<ArrayList<String>, ArrayList<Integer>> post = new HashMap<>();
         post.put(a, b);
         
@@ -78,7 +86,7 @@ import java.util.Arrays;
     {
         File file = new File("PostInfo.txt");
         Scanner scanner = new Scanner(file);
-        while (scanner.hasNextLine()) {
+        while (scanner.hasNext()) {
             String postName2 = scanner.next();
             String category2 = scanner.next();
             String subcategory2 = scanner.next();
@@ -91,4 +99,27 @@ import java.util.Arrays;
         }
         System.out.println(allPosts);
     }
+    
+    public String getFirst(String postName, int value)
+    { 
+        //0 gets the category, 1 gets the subcategory, 2 gets the type
+        HashMap<ArrayList<String>, ArrayList<Integer>> postData = allPosts.get(postName);
+        ArrayList<String> keys = postData.keySet().iterator().next();
+        
+        String result = (keys.get(value));
+        System.out.println(result);
+        return result;
+    }
+    
+    public int getSecond(String postName, int value)
+    {
+        //0 gets the likes, 1 gets the reblogs, 2 gets the comments
+        HashMap<ArrayList<String>, ArrayList<Integer>> postData = allPosts.get(postName);
+        ArrayList<String> keys = postData.keySet().iterator().next();
+        
+        int result = (postData.get(keys).get(value));
+        System.out.println(result);
+        return result;
+    }
+    
 }
