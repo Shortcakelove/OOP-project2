@@ -11,25 +11,25 @@ import javafx.scene.chart.XYChart;
 import java.util.HashMap;
 
 public class Bar extends Application {
+    private String target = "";
+    private int value = 0;
     @Override
     public void start(Stage stage) throws Exception {
         Posts myPosts = new Posts(); 
         
         CategoryAxis xAxis = new CategoryAxis();
         xAxis.setCategories(FXCollections.<String>observableArrayList(Arrays.asList("Likes", "Reblogs", "Comments")));
-        xAxis.setLabel("A");
+        xAxis.setLabel("Post names");
              
         NumberAxis yAxis = new NumberAxis();
-        yAxis.setLabel("B");
+        yAxis.setLabel("Likes, reblogs, comments");
          
         BarChart<String, Number> barChart = new BarChart<>(xAxis, yAxis);
-        barChart.setTitle("Example title A");
-        
+        barChart.setTitle("Post data");
         
         String[] categories = {"Likes", "Reblogs", "Comments"};
-        String target = "kirby";
         for (String t : myPosts.allPosts.keySet()) {  
-            String leString = myPosts.getFirst(t, 0);
+            String leString = myPosts.getFirst(t, value);
             if (leString.equals(target)) {
                 XYChart.Series<String, Number> series = new XYChart.Series<>();
                 series.setName(t);
@@ -39,16 +39,15 @@ public class Bar extends Application {
                 barChart.getData().addAll(series);
                 }
         }
-        
         Group root = new Group(barChart);
-         
         Scene scene = new Scene(root, 600, 400);
-         
         stage.setTitle("Bar Cart");
-         
         stage.setScene(scene);
-         
         stage.show();
+    }
+    public void setTarget(String target, int value) {
+        this.target = target;
+        this.value = value;
     }
     public static void main(String args[])
     {
