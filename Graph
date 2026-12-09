@@ -8,60 +8,49 @@ import javafx.scene.chart.CategoryAxis;
 import javafx.stage.Stage;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
+import java.util.HashMap;
+
 public class Bar extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-         CategoryAxis xAxis = new CategoryAxis();
-         xAxis.setCategories(FXCollections.<String>observableArrayList(Arrays.asList("Kirby", "Meta Knight", "King Dedede", "Bandana Dee")));
-         xAxis.setLabel("A");
+        Posts myPosts = new Posts(); 
+        
+        CategoryAxis xAxis = new CategoryAxis();
+        xAxis.setCategories(FXCollections.<String>observableArrayList(Arrays.asList("Likes", "Reblogs", "Comments")));
+        xAxis.setLabel("A");
              
-         NumberAxis yAxis = new NumberAxis();
-         yAxis.setLabel("B");
+        NumberAxis yAxis = new NumberAxis();
+        yAxis.setLabel("B");
          
-         BarChart<String, Number> barChart = new BarChart<>(xAxis, yAxis);
-         barChart.setTitle("Example title A");
-         
-         XYChart.Series<String, Number> Series1 = new XYChart.Series<>();
-         
-         Series1.setName("Kirby");
-         Series1.getData().add(new XYChart.Data<>("Likes", 3));
-         Series1.getData().add(new XYChart.Data<>("Reblogs", 5));
-         Series1.getData().add(new XYChart.Data<>("Comments", 0));
-         
-         XYChart.Series<String, Number> Series2 = new XYChart.Series<>();
-         
-         Series2.setName("Meta Knight");
-         Series2.getData().add(new XYChart.Data<>("Likes", 15));
-         Series2.getData().add(new XYChart.Data<>("Reblogs", 2));
-         Series2.getData().add(new XYChart.Data<>("Comments", 1));
-         
-         XYChart.Series<String, Number> Series3 = new XYChart.Series<>();
-         
-         Series3.setName("King Dedede");
-         Series3.getData().add(new XYChart.Data<>("Likes", 25));
-         Series3.getData().add(new XYChart.Data<>("Reblogs", 6));
-         Series3.getData().add(new XYChart.Data<>("Comments", 2));
-         
-         XYChart.Series<String, Number> Series4 = new XYChart.Series<>();
-         
-         Series4.setName("Bandana Dee");
-         Series4.getData().add(new XYChart.Data<>("Likes", 2));
-         Series4.getData().add(new XYChart.Data<>("Reblogs", 0));
-         Series4.getData().add(new XYChart.Data<>("Comments", 0));
-         
-         barChart.getData().addAll(Series1, Series2, Series3, Series4);
-         
-         Group root = new Group(barChart);
-         
-         Scene scene = new Scene(root, 600, 400);
-         
-         stage.setTitle("Bar Cart");
-         
-         stage.setScene(scene);
-         
-         stage.show();
+        BarChart<String, Number> barChart = new BarChart<>(xAxis, yAxis);
+        barChart.setTitle("Example title A");
+        
+        
+        String[] categories = {"Likes", "Reblogs", "Comments"};
+        String target = "kirby";
+        for (String t : myPosts.allPosts.keySet()) {  
+            String leString = myPosts.getFirst(t, 0);
+            if (leString.equals(target)) {
+                XYChart.Series<String, Number> series = new XYChart.Series<>();
+                series.setName(t);
+                for (int i = 0; i < 3; i++) {
+                        series.getData().add(new XYChart.Data<>(categories[i], myPosts.getSecond(t, i)));
+                    }
+                barChart.getData().addAll(series);
+                }
         }
-    public static void main(String args[]) //throws Exception
+        
+        Group root = new Group(barChart);
+         
+        Scene scene = new Scene(root, 600, 400);
+         
+        stage.setTitle("Bar Cart");
+         
+        stage.setScene(scene);
+         
+        stage.show();
+    }
+    public static void main(String args[])
     {
         launch(args);
     }
