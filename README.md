@@ -1,2 +1,2 @@
-# OOP-project2
-This is my progress on my second OOP project, which displays my tumblr data on likes, reblogs, and comments based on the kind of posts i'm making.
+PROJECT TITLE: OOP Q2 project
+PURPOSE OF PROJECT: This project's goal is to track data about how well my Tumblr posts do based on their type, category, and subcategory, alongside average likes. I predicted that my King Dedede posts would do well, as my blog is heavily associated with him, and I was right by an even wider margin than I expected. My OC posts did surprisingly poorly, while my smash posts did surprisingly well. I use 2 classes, my post class and my bar class. My post class allows for GUI to activate the bar class, and my bar class displays the data from my post class.
