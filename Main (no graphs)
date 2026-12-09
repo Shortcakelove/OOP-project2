@@ -9,17 +9,27 @@ import java.awt.event.*;
 import javax.swing.*;
 import java.io.File;
 import java.util.Arrays;
-
+import javafx.stage.Stage;
+import javafx.application.Platform;
+import javafx.embed.swing.JFXPanel;
 public class Posts
 {
     public HashMap<String, HashMap<ArrayList<String>, ArrayList<Integer>>> allPosts;
+    
     private ArrayList<String> a; 
     private ArrayList<Integer> b; 
+    
     static JFrame frame;
     static JPanel panel;
     static JPanel panel2;
-    static String number;
-    static JButton display;
+    
+    static JButton display1;
+    static JButton display2;
+    static JButton display3;
+
+    static double average;
+    static double average2;
+    static double average3;
     /*the plan is that every single post is gonna store likes, comments, reblogs, type, 
      * category and subcategory all the posts I made are gonna be sent in through populating 
      * a file, and then they'll all be graphed and visible ofc 
@@ -27,6 +37,9 @@ public class Posts
     public static void main(String args[]) throws Exception
     {
         Posts p = new Posts();
+        Bar myBar = new Bar(); 
+        new JFXPanel();
+        Platform.setImplicitExit(false);
         
         frame = new JFrame("Post Data");
         frame.setSize(800, 600);
@@ -42,24 +55,110 @@ public class Posts
         panel2.setLayout(null);
         panel2.setBounds(18, 16, 750, 450);
         panel2.setBackground(new Color(255, 255, 255));
+    
+        display1 = new JButton("");
+        display1.setBounds(20, 20, 200, 60);
+        display1.setBackground(Color.WHITE);
+        display1.setFont(new Font("Arial", Font.BOLD, 12));
+        display1.setText("Average likes: " + Double.toString(average));
+        panel.add(display1);
+        
+        display2 = new JButton("");
+        display2.setBounds(20, 90, 200, 60);
+        display2.setBackground(Color.WHITE);
+        display2.setFont(new Font("Arial", Font.BOLD, 12));
+        display2.setText("Average reblogs: " + Double.toString(average2));
+        panel.add(display2);
+        
+        display3 = new JButton("");
+        display3.setBounds(20, 160, 200, 60);
+        display3.setBackground(Color.WHITE);
+        display3.setFont(new Font("Arial", Font.BOLD, 12));
+        display3.setText("Average comments: " + Double.toString(average3));
+        panel.add(display3);
      
-        JButton button1 = new JButton("example");
+        JButton button1 = new JButton("General");
         button1.setBounds(30, 490, 85, 60);
         panel.add(button1);
         
-        JButton button2 = new JButton("revert");
+        JButton button2 = new JButton("Dededeata");
         button2.setBounds(130, 490, 85, 60);
         panel.add(button2);
+        
+        JButton button3 = new JButton("Kirby data");
+        button3.setBounds(230, 490, 85, 60);
+        panel.add(button3);
+        
+        JButton button4 = new JButton("OC data");
+        button4.setBounds(330, 490, 85, 60);
+        panel.add(button4);
+        
+        JButton button5 = new JButton("Other data");
+        button5.setBounds(430, 490, 85, 60);
+        panel.add(button5);
         
         button1.addActionListener (e ->{
             panel.setBackground(new Color(255, 182, 210));
             panel2.setBackground(new Color(255, 218, 233));
+            Platform.runLater(() -> {
+            try {
+                myBar.setTarget("general", 1);
+                Stage stage = new Stage();
+                myBar.start(stage);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+            });
         });
         
         button2.addActionListener (e ->{
-            panel.setBackground(new Color(230, 230, 230));
-            panel2.setBackground(new Color(255, 255, 255)); 
+            Platform.runLater(() -> {
+            try {
+                myBar.setTarget("king_dedede", 1);
+                Stage stage = new Stage();
+                myBar.start(stage);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+            });
         });
+        
+        button3.addActionListener (e ->{
+            Platform.runLater(() -> {
+            try {
+                myBar.setTarget("kirby", 0);
+                Stage stage = new Stage();
+                myBar.start(stage);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+            });
+        });
+        
+        button4.addActionListener (e ->{
+            Platform.runLater(() -> {
+            try {
+                myBar.setTarget("OC", 0);
+                Stage stage = new Stage();
+                myBar.start(stage);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+            });
+        });
+        
+        button5.addActionListener (e ->{
+            Platform.runLater(() -> {
+            try {
+                myBar.setTarget("other", 0);
+                Stage stage = new Stage();
+                myBar.start(stage);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+            });
+        });
+
     
         frame.add(panel2);
         frame.add(panel);
@@ -70,6 +169,9 @@ public class Posts
     {
         this.allPosts = new HashMap<>();
         populate();
+        findAverage();
+        findAverage2();
+        findAverage3();
     }
 
     public void addPost(String category, String subcategory, String type, Integer likes, Integer reblogs, Integer comments, String postName)
@@ -80,6 +182,33 @@ public class Posts
         post.put(a, b);
         
         this.allPosts.put(postName, post);
+    }
+    
+    public void findAverage() {
+        double total = 0;
+        for (String t : allPosts.keySet()) { 
+            total += getSecond(t, 0);
+        }
+        average = total/allPosts.size();
+        //find the average likes
+    }
+    
+    public void findAverage2() {
+        double total = 0;
+        for (String t : allPosts.keySet()) { 
+            total += getSecond(t, 1);
+        }
+        average2 = total/allPosts.size();
+        //find the average likes
+    }
+    
+    public void findAverage3() {
+        double total = 0;
+        for (String t : allPosts.keySet()) { 
+            total += getSecond(t, 2);
+        }
+        average3 = total/allPosts.size();
+        //find the average likes
     }
     
     public void populate() throws FileNotFoundException
