@@ -12,6 +12,7 @@ import java.util.Arrays;
 import javafx.stage.Stage;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
+import javax.swing.JOptionPane;
 public class Posts
 {
     public HashMap<String, HashMap<ArrayList<String>, ArrayList<Integer>>> allPosts;
@@ -23,22 +24,25 @@ public class Posts
     static JPanel panel;
     static JPanel panel2;
     
-    static JButton display1;
-    static JButton display2;
-    static JButton display3;
+    static JLabel display1;
+    static JLabel display2;
+    static JLabel display3;
 
     static double average;
     static double average2;
     static double average3;
+    
+    static JFXPanel jfxPanel;
     /*the plan is that every single post is gonna store likes, comments, reblogs, type, 
-     * category and subcategory all the posts I made are gonna be sent in through populating 
-     * a file, and then they'll all be graphed and visible ofc 
+     * category and subcategory, and all the posts I've made are gonna be sent in through populating from a file
+     * a file, and then they'll all be graphed and visible. There will be a couple of buttons to access select data
+     * to answer the project questions, alongside averages of all of my data.
      */
     public static void main(String args[]) throws Exception
     {
         Posts p = new Posts();
-        Bar myBar = new Bar(); 
-        new JFXPanel();
+         
+        jfxPanel = new JFXPanel();
         Platform.setImplicitExit(false);
         
         frame = new JFrame("Post Data");
@@ -48,35 +52,38 @@ public class Posts
         
         panel = new JPanel();
         panel.setLayout(null);
-        panel.setBackground(new Color(230, 230, 230));
+        panel.setBackground(new Color(255, 182, 210));
         panel.setBounds(0, 0, 800, 600);
         
         panel2 = new JPanel();
         panel2.setLayout(null);
         panel2.setBounds(18, 16, 750, 450);
-        panel2.setBackground(new Color(255, 255, 255));
+        panel2.setBackground(new Color(255, 218, 233));
     
-        display1 = new JButton("");
+        display1 = new JLabel("");
         display1.setBounds(20, 20, 200, 60);
         display1.setBackground(Color.WHITE);
         display1.setFont(new Font("Arial", Font.BOLD, 12));
+        display1.setOpaque(true);
         display1.setText("Average likes: " + Double.toString(average));
-        panel.add(display1);
+        panel2.add(display1);
         
-        display2 = new JButton("");
+        display2 = new JLabel("");
         display2.setBounds(20, 90, 200, 60);
         display2.setBackground(Color.WHITE);
         display2.setFont(new Font("Arial", Font.BOLD, 12));
+        display2.setOpaque(true);
         display2.setText("Average reblogs: " + Double.toString(average2));
-        panel.add(display2);
+        panel2.add(display2);
         
-        display3 = new JButton("");
+        display3 = new JLabel("");
         display3.setBounds(20, 160, 200, 60);
         display3.setBackground(Color.WHITE);
         display3.setFont(new Font("Arial", Font.BOLD, 12));
+        display3.setOpaque(true);
         display3.setText("Average comments: " + Double.toString(average3));
-        panel.add(display3);
-     
+        panel2.add(display3);
+        
         JButton button1 = new JButton("General");
         button1.setBounds(30, 490, 85, 60);
         panel.add(button1);
@@ -97,11 +104,14 @@ public class Posts
         button5.setBounds(430, 490, 85, 60);
         panel.add(button5);
         
+        JButton button6 = new JButton("Add Post");
+        button6.setBounds(530, 490, 85, 60);
+        panel.add(button6);
+        
         button1.addActionListener (e ->{
-            panel.setBackground(new Color(255, 182, 210));
-            panel2.setBackground(new Color(255, 218, 233));
             Platform.runLater(() -> {
             try {
+                Bar myBar = new Bar();
                 myBar.setTarget("general", 1);
                 Stage stage = new Stage();
                 myBar.start(stage);
@@ -114,6 +124,7 @@ public class Posts
         button2.addActionListener (e ->{
             Platform.runLater(() -> {
             try {
+                Bar myBar = new Bar();
                 myBar.setTarget("king_dedede", 1);
                 Stage stage = new Stage();
                 myBar.start(stage);
@@ -126,6 +137,7 @@ public class Posts
         button3.addActionListener (e ->{
             Platform.runLater(() -> {
             try {
+                Bar myBar = new Bar();
                 myBar.setTarget("kirby", 0);
                 Stage stage = new Stage();
                 myBar.start(stage);
@@ -138,6 +150,7 @@ public class Posts
         button4.addActionListener (e ->{
             Platform.runLater(() -> {
             try {
+                Bar myBar = new Bar();
                 myBar.setTarget("OC", 0);
                 Stage stage = new Stage();
                 myBar.start(stage);
@@ -150,6 +163,7 @@ public class Posts
         button5.addActionListener (e ->{
             Platform.runLater(() -> {
             try {
+                Bar myBar = new Bar();
                 myBar.setTarget("other", 0);
                 Stage stage = new Stage();
                 myBar.start(stage);
@@ -158,9 +172,48 @@ public class Posts
             }
             });
         });
-
-    
-        frame.add(panel2);
+        
+        button6.addActionListener (e ->{
+            //Bar myBar = new Bar();
+            JTextField field1 = new JTextField();
+            JTextField field2 = new JTextField();
+            JTextField field3 = new JTextField();
+            JTextField field4 = new JTextField();
+            JTextField field5 = new JTextField();
+            JTextField field6 = new JTextField();
+            JTextField field7 = new JTextField();
+            
+            Object[] message = {
+              "Category:", field1,  
+              "Subategory:", field2,  
+              "Type:", field3,  
+              "Likes:", field4,  
+              "Reblogs:", field5,  
+              "Comments:", field6,
+              "Post Name:", field7,
+            };
+            
+            int option = JOptionPane.showConfirmDialog(frame, message, "Enter Post Details!", JOptionPane.OK_CANCEL_OPTION);
+            if (option == JOptionPane.OK_OPTION) {
+                String category = field1.getText();
+                String subcategory = field2.getText();
+                String type = field3.getText();
+                
+                int likes = Integer.parseInt(field4.getText());
+                int reblogs = Integer.parseInt(field5.getText());
+                int comments = Integer.parseInt(field6.getText());
+                
+                String postName = field7.getText();
+                
+                p.addPost(category, subcategory, type, likes, reblogs, comments, postName);
+                
+                Platform.runLater(() -> {
+                    //
+                });
+            }
+        });
+        
+        panel.add(panel2);
         frame.add(panel);
         frame.setVisible(true);
     }
@@ -226,7 +279,6 @@ public class Posts
                 
             addPost(category2, subcategory2, type2, likes2, reblogs2, comments2, postName2);
         }
-        System.out.println(allPosts);
     }
     
     public String getFirst(String postName, int value)
@@ -236,7 +288,6 @@ public class Posts
         ArrayList<String> keys = postData.keySet().iterator().next();
         
         String result = (keys.get(value));
-        System.out.println(result);
         return result;
     }
     
@@ -247,7 +298,6 @@ public class Posts
         ArrayList<String> keys = postData.keySet().iterator().next();
         
         int result = (postData.get(keys).get(value));
-        System.out.println(result);
         return result;
     }
     
